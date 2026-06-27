@@ -1,0 +1,169 @@
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Pedantle — Agentic AI Game</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #1f2328;
+      background: #f7f8fa;
+      padding: 32px 20px;
+    }
+    .poster {
+      max-width: 780px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      padding: 40px 44px 36px;
+    }
+
+    .header { border-bottom: 2px solid #1f2328; padding-bottom: 18px; margin-bottom: 28px; }
+    .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: #3b82d4; margin-bottom: 6px; }
+    h1 { font-size: 32px; font-weight: 800; letter-spacing: -.5px; margin-bottom: 8px; }
+    .lead { font-size: 15px; color: #57606a; max-width: 580px; }
+    .badges { margin-top: 12px; }
+    .badge { display: inline-block; padding: 2px 9px; border: 1px solid #d0d7de; font-size: 11.5px; color: #57606a; margin: 0 4px 4px 0; }
+
+    .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 24px; }
+    .metric-card { background: #f7f8fa; border: 1px solid #e5e7eb; padding: 12px 14px; }
+    .metric-num { font-size: 26px; font-weight: 800; color: #1f2328; line-height: 1; }
+    .metric-lbl { font-size: 11px; color: #57606a; margin-top: 3px; }
+
+    .body { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .full { grid-column: 1 / -1; }
+    .section-title { font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: #3b82d4; border-bottom: 1px solid #e5e7eb; padding-bottom: 5px; margin-bottom: 12px; }
+    h3 { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+    p, li { font-size: 13px; color: #57606a; }
+    ul { padding-left: 16px; }
+    li { margin-bottom: 4px; }
+    code { font-family: "SFMono-Regular", Consolas, monospace; font-size: 12px; background: #f0f3f6; padding: 1px 5px; }
+
+    .footer { text-align: center; color: #8b949e; font-size: 11px; border-top: 1px solid #e5e7eb; padding-top: 12px; margin-top: 28px; }
+  </style>
+</head>
+<body>
+<div class="poster">
+
+  <div class="header">
+    <div class="eyebrow">Interview Project · Agentic AI Prototype</div>
+    <h1>Pedantle</h1>
+    <p class="lead">A two-agent word-guessing game: a <strong>master LLM</strong> picks the article and reveals words using Wikipedia as a tool, while a <strong>player LLM</strong> guesses words round by round and commits to a title prediction when confident.</p>
+    <div class="badges">
+      <span class="badge">Python 3.12</span>
+      <span class="badge">LangGraph</span>
+      <span class="badge">Azure OpenAI</span>
+      <span class="badge">Gradio 5</span>
+      <span class="badge">Pydantic</span>
+      <span class="badge">Wikipedia API</span>
+    </div>
+  </div>
+
+  <div class="metrics">
+    <div class="metric-card">
+      <div class="metric-num">2</div>
+      <div class="metric-lbl">LLM agents — master &amp; player</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-num">5</div>
+      <div class="metric-lbl">reasoning phases per session</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-num">4</div>
+      <div class="metric-lbl">clean architectural layers</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-num">&lt;300</div>
+      <div class="metric-lbl">lines of Python total</div>
+    </div>
+  </div>
+
+  <div class="body">
+
+    <div class="full">
+      <div class="section-title">How It Works</div>
+      
+      <svg width="100%" xmlns="http://www.w3.org/2000/svg">
+
+        
+        
+        <rect x="10" y="50" width="118" height="52" fill="#f7f8fa" stroke="#e5e7eb" stroke-width="1.5"></rect>
+        <text x="69" y="73" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f2328">Gradio UI</text>
+        <text x="69" y="90" text-anchor="middle" font-size="11" fill="#57606a">streams live state</text>
+
+        
+        <rect x="178" y="50" width="138" height="52" fill="#fff7ed" stroke="#fed7aa" stroke-width="1.5"></rect>
+        <text x="247" y="70" text-anchor="middle" font-size="12.5" font-weight="700" fill="#9a3412">master node</text>
+        <text x="247" y="86" text-anchor="middle" font-size="11" fill="#57606a">picks article · reveals</text>
+        <text x="247" y="98" text-anchor="middle" font-size="11" fill="#57606a">words via Wikipedia</text>
+
+        
+        <rect x="198" y="118" width="98" height="28" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.2"></rect>
+        <text x="247" y="136" text-anchor="middle" font-size="11" fill="#57606a">Wikipedia API</text>
+        
+        <line x1="247" y1="102" x2="247" y2="118" stroke="#f6b26b" stroke-width="1.4"></line>
+
+        
+        <rect x="366" y="50" width="138" height="52" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"></rect>
+        <text x="435" y="70" text-anchor="middle" font-size="12.5" font-weight="700" fill="#166534">player node</text>
+        <text x="435" y="86" text-anchor="middle" font-size="11" fill="#57606a">guesses words</text>
+        <text x="435" y="98" text-anchor="middle" font-size="11" fill="#57606a">predicts title</text>
+
+        
+        <rect x="554" y="58" width="134" height="36" fill="#f7f8fa" stroke="#e5e7eb" stroke-width="1.5"></rect>
+        <text x="621" y="81" text-anchor="middle" font-size="12" fill="#1f2328">title matched → END</text>
+
+        
+        
+        <line x1="128" y1="76" x2="178" y2="76" stroke="#3b82d4" stroke-width="1.5"></line>
+        <polygon points="174,72 178,76 174,80" fill="#3b82d4"></polygon>
+        
+        <line x1="316" y1="76" x2="366" y2="76" stroke="#3b82d4" stroke-width="1.5"></line>
+        <polygon points="362,72 366,76 362,80" fill="#3b82d4"></polygon>
+        
+        <line x1="504" y1="76" x2="554" y2="76" stroke="#3b82d4" stroke-width="1.5"></line>
+        <polygon points="550,72 554,76 550,80" fill="#3b82d4"></polygon>
+
+        
+        
+        <path d="M 435 50 Q 435 16 247 16 Q 247 16 247 50" fill="none" stroke="#7c5cd8" stroke-width="1.5"></path>
+        
+        <polygon points="243,46 247,50 251,46" fill="#7c5cd8"></polygon>
+        <text x="341" y="12" text-anchor="middle" font-size="10" fill="#7c5cd8">loop until title matches</text>
+
+      </svg>
+    </div>
+
+    <div>
+      <div class="section-title">Architecture</div>
+      <h3>master node — Game Master LLM</h3>
+      <p>Uses <code>MasterTopicResponse</code> structured output to pick a Wikipedia article title, then calls <code>get_wiki_article()</code> and <code>reveal_words()</code> as tools each round. Routes to END when the player's title prediction matches.</p>
+
+      <h3 style="margin-top:12px">player node — Player LLM</h3>
+      <p>Reads the masked <code>article_in_progress</code> and guessed word history. Returns a <code>PlayerResponse</code> — either a list of next words to guess or a committed title prediction.</p>
+
+      <h3 style="margin-top:12px">models.py — State</h3>
+      <p>Typed <code>State</code> (TypedDict) with LangGraph reducers — word lists accumulate with <code>add</code>, rounds increment automatically.</p>
+    </div>
+
+    <div>
+      <div class="section-title">Engineering Highlights</div>
+      <ul>
+        <li><strong>True two-agent design</strong> — master LLM autonomously selects the article; player LLM never knows the topic in advance.</li>
+        <li><strong>Structured outputs everywhere</strong> — <code>MasterTopicResponse</code> and <code>PlayerResponse</code> enforce valid shapes; no string parsing needed.</li>
+        <li><strong>Wikipedia as a master tool</strong> — grounded in real data; the master never hallucinates article content.</li>
+        <li><strong>Async streaming</strong> — Gradio async generator yields per-node diffs so the UI updates after every graph step.</li>
+        <li><strong>Graceful termination</strong> — <code>GraphRecursionError</code> caught; a <code>game_over</code> payload is always emitted.</li>
+        <li><strong>Configurable at runtime</strong> — model and max words per guess selectable without restart.</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="footer">Made with IBM Bob</div>
+</div>
+</body>
+</html>

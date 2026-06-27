@@ -1,3 +1,8 @@
+AVAILABLE_MODELS = [
+    "gpt-4o",
+    "o4-mini",
+]
+
 
 PLAYER_STRATEGY_PROMPT = """
 

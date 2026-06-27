@@ -13,3 +13,8 @@ dependencies = [
     "python-dotenv>=1.0.1",
     "wikipedia>=1.4.0",
 ]
+
+[dependency-groups]
+dev = [
+    "black>=26.5.1",
+]
